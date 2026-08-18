@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Past Continuous — Интерактивный урок</title>
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5.1.0/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5.1.0/800.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5.1.0/900.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.1.0/400.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.1.0/700.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5.1.0/800.css" rel="stylesheet">
+<style>
+:root{
+  --outline:#1E3A5F; --bg:#F0F8FF; --card:#FFFFFF;
+  --blue:#2D9CDB; --yellow:#FFC93C; --coral:#FF6B6B; --green:#27AE60;
+  --purple:#9B51E0; --pink:#FF7AB6; --orange:#F2994A; --muted:#5B7290;
+  --disp:'Rubik',sans-serif; --body:'Nunito',sans-serif;
+  --shadow:0 10px 0 rgba(30,58,95,.14); --radius:26px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);background:var(--bg);color:var(--outline);line-height:1.7;font-size:20px;overflow-x:hidden;
+  background-image:radial-gradient(rgba(45,156,219,.08) 2px,transparent 2px);background-size:30px 30px}
+::selection{background:var(--yellow)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--blue);border-radius:6px}
+
+.progress-bar{position:fixed;top:0;left:0;width:100%;height:8px;background:#D8E9FA;z-index:100}
+.progress-fill{height:100%;width:0%;transition:width .6s cubic-bezier(.4,0,.2,1);border-radius:0 4px 4px 0;
+  background:repeating-linear-gradient(45deg,var(--blue) 0 14px,var(--yellow) 14px 28px,var(--coral) 28px 42px)}
+
+.nav{position:fixed;top:8px;left:0;width:100%;z-index:99;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);
+  padding:10px 26px;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  border-bottom:3px solid var(--outline)}
+.nav-title{font-family:var(--disp);font-weight:900;font-size:1.3rem;color:var(--blue);white-space:nowrap}
+.nav-score{background:var(--yellow);border:3px solid var(--outline);border-radius:50px;padding:7px 20px;
+  font-family:var(--disp);font-weight:800;font-size:1.05rem;box-shadow:0 4px 0 rgba(30,58,95,.2);white-space:nowrap}
+.nav-score.pop{animation:pop .45s ease}
+@keyframes pop{40%{transform:scale(1.2) rotate(-4deg)}}
+
+.tabs-wrap{position:fixed;top:62px;left:0;width:100%;z-index:98;background:rgba(255,255,255,.96);
+  border-bottom:3px solid var(--outline);box-shadow:0 4px 0 rgba(30,58,95,.08);overflow-x:auto}
+.tabs{display:flex;max-width:1200px;margin:0 auto;padding:0 10px;gap:6px;min-width:max-content}
+.tab{font-family:var(--disp);font-weight:800;font-size:.95rem;padding:12px 18px;border:3px solid var(--outline);
+  border-radius:14px 14px 0 0;background:#fff;color:var(--muted);cursor:pointer;white-space:nowrap;
+  transition:all .25s;border-bottom:none;position:relative;top:3px}
+.tab:hover{background:#F4FAFF;color:var(--blue)}
+.tab.on{background:var(--yellow);color:var(--outline);transform:translateY(-2px)}
+.tab.done{background:#E8F8EE;color:var(--green)}
+.tab .t-num{display:inline-block;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;
+  background:var(--outline);color:#fff;font-size:.75rem;margin-right:6px;vertical-align:middle}
+.tab.on .t-num{background:var(--coral)}
+.tab.done .t-num{background:var(--green)}
+
+.hero{margin-top:130px;padding:60px 20px 50px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(170deg,#DFF1FF 0%,#FFF6DC 55%,#FFE9EE 100%)}
+.hero-content{position:relative;z-index:1;max-width:980px;margin:0 auto}
+.hero-badge{display:inline-block;background:#fff;border:3px dashed var(--blue);color:var(--blue);font-weight:800;
+  padding:8px 24px;border-radius:50px;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:20px}
+.hero h1{font-family:var(--disp);font-weight:900;font-size:clamp(2.6rem,7vw,4.6rem);line-height:1.1;margin-bottom:14px;color:var(--outline)}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero .subtitle{font-size:clamp(1.2rem,2.6vw,1.7rem);color:var(--muted);margin-bottom:28px;font-weight:700}
+.hero-img{max-width:640px;width:94%;border-radius:var(--radius);border:4px solid var(--outline);
+  box-shadow:var(--shadow);margin-bottom:28px;transition:transform .5s ease}
+.hero-img:hover{transform:rotate(-1.5deg) scale(1.02)}
+.hero-stats{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-bottom:32px}
+.stat-chip{background:#fff;border:3px solid var(--outline);border-radius:50px;padding:10px 22px;font-weight:800;
+  font-size:1.05rem;box-shadow:0 4px 0 rgba(30,58,95,.15)}
+.stat-chip b{color:var(--coral)}
+.btn{display:inline-flex;align-items:center;gap:12px;border:3px solid var(--outline);border-radius:50px;font-family:var(--disp);
+  font-weight:800;cursor:pointer;transition:transform .2s,box-shadow .2s;font-size:1.3rem;box-shadow:0 6px 0 rgba(30,58,95,.25)}
+.btn:active{transform:translateY(5px);box-shadow:0 1px 0 rgba(30,58,95,.25)}
+.btn-start{background:var(--yellow);color:var(--outline);padding:20px 52px}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 9px 0 rgba(30,58,95,.25)}
+.btn-next{background:var(--green);color:#fff;padding:18px 46px}
+.btn-next:hover{transform:translateY(-3px)}
+.btn-check{background:var(--blue);color:#fff;padding:16px 40px;font-size:1.2rem;margin-top:20px}
+.btn-check:hover{transform:translateY(-2px)}
+
+.ticker{background:var(--outline);color:#fff;overflow:hidden;padding:14px 0;border-top:3px solid var(--outline);border-bottom:3px solid var(--outline)}
+.ticker-track{display:flex;gap:36px;width:max-content;animation:tick 30s linear infinite;font-family:var(--disp);font-weight:800;font-size:1.15rem;letter-spacing:.05em}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.ticker-track em{font-style:normal;color:var(--yellow)}
+
+.section{display:none;max-width:1100px;margin:0 auto;padding:56px 24px 90px;animation:fadeIn .5s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.section-header{text-align:center;margin-bottom:46px}
+.section-number{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:24px;
+  background:var(--yellow);border:4px solid var(--outline);font-family:var(--disp);font-size:2.1rem;font-weight:900;
+  margin-bottom:18px;box-shadow:0 6px 0 rgba(30,58,95,.2);transform:rotate(-4deg)}
+.mask{overflow:hidden}
+.mask>span{display:block;transform:translateY(110%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.section-header.in .mask>span{transform:none}
+.section-header h2{font-family:var(--disp);font-weight:900;font-size:clamp(2rem,5vw,3.1rem);margin-bottom:10px}
+.section-header p{color:var(--muted);font-size:1.35rem;font-weight:700}
+.section-illustration{max-width:760px;width:96%;border-radius:var(--radius);border:4px solid var(--outline);
+  box-shadow:var(--shadow);margin:28px auto;display:block}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+.theory-card{background:var(--card);border:4px solid var(--outline);border-radius:var(--radius);padding:36px;
+  margin-bottom:30px;box-shadow:var(--shadow);transition:transform .3s}
+.theory-card:hover{transform:translateY(-4px)}
+.theory-card h3{font-family:var(--disp);font-weight:900;font-size:1.7rem;margin-bottom:16px}
+.theory-card p{color:var(--muted);margin-bottom:14px;font-size:1.3rem;font-weight:700}
+.theory-card p b{color:var(--outline)}
+.tc-blue h3{color:var(--blue)}.tc-green h3{color:var(--green)}.tc-coral h3{color:var(--coral)}
+.tc-purple h3{color:var(--purple)}.tc-orange h3{color:var(--orange)}.tc-pink h3{color:var(--pink)}
+
+.big-example{background:#F4FAFF;border:3px dashed var(--blue);border-radius:18px;padding:20px 26px;margin:16px 0;font-size:1.45rem;font-weight:800;display:flex;gap:18px;align-items:center}
+.big-example .ex-img{width:110px;height:110px;border-radius:16px;border:3px solid var(--outline);object-fit:cover;flex-shrink:0}
+.big-example .ex-text{flex:1}
+.big-example .tr{display:block;color:var(--muted);font-size:1.15rem;font-weight:700;font-style:italic;margin-top:4px}
+.big-example b{color:var(--blue)}
+
+.formula{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;margin:26px 0;font-family:var(--disp);font-weight:900;font-size:clamp(1.5rem,4vw,2.4rem)}
+.f-block{padding:18px 30px;border-radius:20px;border:4px solid var(--outline);box-shadow:0 7px 0 rgba(30,58,95,.2);transform:rotate(-2deg)}
+.f-block small{display:block;font-size:1rem;font-weight:800;opacity:.75;font-family:var(--body)}
+.f-was{background:var(--blue);color:#fff}
+.f-ing{background:var(--green);color:#fff;transform:rotate(2deg)}
+.f-plus{font-size:2.4rem}
+
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:26px 0}
+.form-col{border:4px solid var(--outline);border-radius:22px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.form-col h4{font-family:var(--disp);font-weight:900;font-size:1.25rem;padding:14px;text-align:center;color:#fff}
+.form-col.pos h4{background:var(--green)}.form-col.neg h4{background:var(--coral)}.form-col.ques h4{background:var(--purple)}
+.form-col .fc-body{padding:20px;font-size:1.2rem;font-weight:700}
+.form-col .fc-body p{margin:10px 0}
+.form-col .fc-body b{color:var(--blue)}
+.form-col .fc-body .tr{display:block;color:var(--muted);font-size:1rem;font-style:italic}
+
+.game-card{background:#fff;border:4px solid var(--outline);border-radius:var(--radius);padding:34px;margin:30px 0;box-shadow:var(--shadow)}
+.game-card h3{font-family:var(--disp);font-weight:900;font-size:1.6rem;margin-bottom:10px}
+.game-card .g-instr{color:var(--muted);font-size:1.15rem;font-weight:700;margin-bottom:20px}
+.hh-word{font-family:var(--disp);font-weight:900;font-size:clamp(2rem,5vw,3rem);text-align:center;margin:24px 0;
+  padding:20px;border-radius:22px;background:#F4FAFF;border:3px dashed var(--blue);transition:all .3s}
+.hh-word.good{background:#E8F8EE;border-color:var(--green);color:var(--green)}
+.hh-word.bad{background:#FFEDED;border-color:var(--coral);color:var(--coral);animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.hh-btns{display:flex;gap:20px;justify-content:center;flex-wrap:wrap}
+.hh-btns .btn{font-size:1.4rem;padding:18px 44px}
+.btn-was{background:var(--blue);color:#fff}
+.btn-were{background:var(--purple);color:#fff}
+.g-status{text-align:center;margin-top:18px;font-weight:800;font-size:1.2rem;color:var(--muted)}
+
+.exercise-card{background:#fff;border:4px solid var(--outline);border-radius:var(--radius);padding:36px;margin-bottom:32px;box-shadow:var(--shadow)}
+.exercise-card h3{font-family:var(--disp);font-weight:900;font-size:1.6rem;margin-bottom:18px;color:var(--blue)}
+.ex-inner{background:#F6FBFF;border-radius:20px;padding:26px;margin-bottom:20px;border:3px dashed #BFE0F7}
+.ex-instr{font-size:1.2rem;color:var(--muted);font-weight:700;margin-bottom:18px}
+.sentence-exercise{margin:16px 0;padding:20px 22px;background:#fff;border-radius:18px;border:3px solid #D8E9FA;transition:all .3s;font-size:1.3rem;font-weight:700}
+.sentence-exercise:hover{transform:translateX(5px)}
+.sentence-exercise.correct{border-color:var(--green);background:#F0FFF6}
+.sentence-exercise.wrong{border-color:var(--coral);background:#FFF5F5}
+.sentence-exercise b.ok{color:var(--green)}
+.blank-input{border:none;border-bottom:3px dashed var(--blue);background:transparent;padding:6px 14px;font-size:1.2rem;
+  font-family:var(--body);color:var(--blue);font-weight:800;width:230px;outline:none;text-align:center;border-radius:8px 8px 0 0}
+.blank-input:focus{border-bottom-color:var(--pink);background:#FFF9F0}
+.blank-input.correct-input{border-bottom:3px solid var(--green);color:var(--green)}
+.blank-input.wrong-input{border-bottom:3px solid var(--coral);color:var(--coral)}
+
+.feedback{margin-top:22px;padding:20px 26px;border-radius:18px;font-weight:800;display:none;animation:fadeIn .3s;font-size:1.25rem;border:3px solid}
+.feedback.show{display:block}
+.feedback.success{background:#F0FFF6;color:var(--green);border-color:var(--green)}
+.feedback.info{background:#F4FAFF;color:var(--blue);border-color:var(--blue)}
+
+.chat{display:flex;flex-direction:column;gap:16px}
+.bubble{max-width:92%;padding:18px 24px;border-radius:22px;border:3px solid;font-size:1.25rem;font-weight:700;line-height:2}
+.bubble .who{display:block;font-family:var(--disp);font-weight:900;font-size:1rem;margin-bottom:6px}
+.bubble.jessica{align-self:flex-start;background:#FFF0F6;border-color:var(--pink);border-bottom-left-radius:6px}
+.bubble.jessica .who{color:var(--pink)}
+.bubble.vicky{align-self:flex-end;background:#EFF8FF;border-color:var(--blue);border-bottom-right-radius:6px}
+.bubble.vicky .who{color:var(--blue)}
+.bubble .blank-input{width:200px}
+
+.results-card{background:#fff;border:4px solid var(--outline);border-radius:var(--radius);padding:54px;box-shadow:var(--shadow);max-width:720px;margin:0 auto;text-align:center}
+.results-emoji{font-size:5.4rem;margin-bottom:14px;animation:floaty 4s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-28px) rotate(8deg)}}
+.results-card h2{font-family:var(--disp);font-weight:900;font-size:2.6rem}
+.results-score{font-family:var(--disp);font-weight:900;font-size:3.8rem;margin:20px 0;color:var(--blue)}
+.results-stars{font-size:2.8rem;margin:16px 0;letter-spacing:8px}
+.results-details{color:var(--muted);font-size:1.35rem;font-weight:700;margin-bottom:30px}
+.btn-restart{background:var(--yellow);color:var(--outline);padding:18px 46px}
+.btn-restart:hover{transform:translateY(-3px)}
+.confetti-piece{position:fixed;top:-24px;width:13px;height:17px;z-index:200;pointer-events:none;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(110vh) rotate(720deg)}}
+
+.center{text-align:center;margin-top:30px}
+footer{text-align:center;padding:36px 20px 46px;color:var(--muted);font-weight:800}
+footer b{color:var(--blue)}
+
+/* Game 2: Build sentence */
+.build-sentence{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0;min-height:80px;padding:20px;background:#F4FAFF;border-radius:18px;border:3px dashed var(--blue)}
+.word-chip{padding:12px 20px;background:#fff;border:3px solid var(--outline);border-radius:12px;font-weight:800;font-size:1.2rem;cursor:pointer;transition:all .2s;box-shadow:0 4px 0 rgba(30,58,95,.15)}
+.word-chip:hover{transform:translateY(-3px)}
+.word-chip.selected{background:var(--yellow);transform:scale(1.05)}
+.word-chip.placed{opacity:.4;pointer-events:none}
+.build-answer{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:20px 0;padding:20px;background:#fff;border-radius:18px;border:3px solid var(--outline);min-height:60px}
+.build-answer .word-chip{background:var(--green);color:#fff}
+
+/* Game 3: Find error */
+.error-sentence{font-size:1.4rem;font-weight:800;text-align:center;padding:20px;background:#FFF8EE;border-radius:18px;border:3px dashed var(--orange);margin:20px 0}
+.error-word{display:inline-block;padding:8px 16px;margin:4px;border-radius:10px;cursor:pointer;transition:all .2s;border:2px solid transparent}
+.error-word:hover{background:#FFE9EE;border-color:var(--coral)}
+.error-word.correct{background:#E8F8EE;border-color:var(--green)}
+.error-word.wrong{background:#FFEDED;border-color:var(--coral)}
+
+/* Game 4: Match picture */
+.match-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin:20px 0}
+.match-item{border:4px solid var(--outline);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:all .3s}
+.match-item:hover{transform:translateY(-4px)}
+.match-item img{width:100%;height:180px;object-fit:cover}
+.match-item .match-text{padding:14px;font-weight:800;font-size:1.1rem;text-align:center}
+.match-item.selected{border-color:var(--yellow);background:#FFF8EE}
+.match-item.correct{border-color:var(--green);background:#F0FFF6}
+.match-item.wrong{border-color:var(--coral);background:#FFEDED}
+
+/* Game 5: Question-answer */
+.qa-question{font-size:1.5rem;font-weight:900;text-align:center;padding:24px;background:#F4FAFF;border-radius:18px;border:3px solid var(--blue);margin:20px 0}
+.qa-options{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:20px 0}
+.qa-option{padding:18px;background:#fff;border:3px solid var(--outline);border-radius:14px;font-weight:700;font-size:1.15rem;cursor:pointer;transition:all .2s;text-align:center}
+.qa-option:hover{transform:translateY(-3px);background:#F4FAFF}
+.qa-option.correct{background:#E8F8EE;border-color:var(--green);color:var(--green)}
+.qa-option.wrong{background:#FFEDED;border-color:var(--coral);color:var(--coral)}
+
+/* Game 6: Negative */
+.neg-sentence{font-size:1.4rem;font-weight:800;text-align:center;padding:20px;background:#FFF0F6;border-radius:18px;border:3px dashed var(--pink);margin:20px 0}
+.neg-options{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0}
+.neg-option{padding:14px 24px;background:#fff;border:3px solid var(--outline);border-radius:12px;font-weight:800;font-size:1.2rem;cursor:pointer;transition:all .2s}
+.neg-option:hover{transform:translateY(-3px);background:#FFF0F6}
+.neg-option.correct{background:#E8F8EE;border-color:var(--green)}
+.neg-option.wrong{background:#FFEDED;border-color:var(--coral)}
+
+/* Game 7: Fill gap */
+.gap-sentence{font-size:1.4rem;font-weight:800;text-align:center;padding:20px;background:#F5F0FF;border-radius:18px;border:3px dashed var(--purple);margin:20px 0}
+.gap{display:inline-block;min-width:120px;padding:8px 16px;border-bottom:3px dashed var(--purple);margin:0 8px}
+.gap-options{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:20px 0}
+.gap-option{padding:12px 22px;background:#fff;border:3px solid var(--outline);border-radius:12px;font-weight:800;font-size:1.15rem;cursor:pointer;transition:all .2s}
+.gap-option:hover{transform:translateY(-3px);background:#F5F0FF}
+.gap-option.correct{background:#E8F8EE;border-color:var(--green)}
+.gap-option.wrong{background:#FFEDED;border-color:var(--coral)}
+
+/* HOMEWORK */
+.hw-level{border:4px solid var(--outline);border-radius:var(--radius);padding:32px;margin:28px 0;box-shadow:var(--shadow);background:#fff}
+.hw-level.easy{border-top:10px solid var(--green)}
+.hw-level.medium{border-top:10px solid var(--orange)}
+.hw-level.hard{border-top:10px solid var(--coral)}
+.hw-level h3{font-family:var(--disp);font-weight:900;font-size:1.8rem;margin-bottom:8px}
+.hw-level.easy h3{color:var(--green)}
+.hw-level.medium h3{color:var(--orange)}
+.hw-level.hard h3{color:var(--coral)}
+.hw-level .hw-desc{color:var(--muted);font-size:1.15rem;font-weight:700;margin-bottom:20px}
+.hw-level .hw-inner{background:#F6FBFF;border-radius:20px;padding:26px;margin-bottom:20px;border:3px dashed #BFE0F7}
+.hw-level .hw-inner p{margin:10px 0;font-size:1.2rem;font-weight:700}
+.hw-level .hw-inner b{color:var(--blue)}
+.hw-level .hw-inner .tr{display:block;color:var(--muted);font-size:1.05rem;font-style:italic}
+.hw-badge{display:inline-block;padding:6px 16px;border-radius:50px;font-weight:800;font-size:.95rem;margin-left:12px;vertical-align:middle}
+.hw-badge.easy{background:#E8F8EE;color:var(--green)}
+.hw-badge.medium{background:#FFF4E6;color:var(--orange)}
+.hw-badge.hard{background:#FFE9EE;color:var(--coral)}
+.hw-score{display:inline-block;background:var(--yellow);padding:6px 14px;border-radius:50px;font-weight:800;font-size:.95rem;margin-left:8px}
+.hw-textarea{width:100%;min-height:120px;border:3px solid var(--outline);border-radius:14px;padding:16px;font-family:var(--body);font-size:1.2rem;font-weight:700;resize:vertical;outline:none}
+.hw-textarea:focus{border-color:var(--pink)}
+
+@media (max-width:860px){
+  .form-grid{grid-template-columns:1fr}
+  .tabs{padding:0 6px}
+  .tab{font-size:.85rem;padding:10px 14px}
+  body{font-size:18px}
+  .theory-card,.game-card,.exercise-card,.hw-level{padding:24px}
+  .blank-input{width:170px}
+  .bubble .blank-input{width:150px}
+  .big-example{flex-direction:column;text-align:center}
+  .big-example .ex-img{width:120px;height:120px}
+  .match-grid,.qa-options{grid-template-columns:1fr}
+}
+@media (max-width:480px){
+  .nav{padding:10px 14px}.nav-title{font-size:1.05rem}.nav-score{font-size:.9rem;padding:5px 14px}
+  .blank-input{width:130px;font-size:1.05rem}
+  .tab .t-num{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .ticker-track{animation:none;flex-wrap:wrap;width:auto}
+  .rv{opacity:1;transform:none}.mask>span{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="nav">
+  <div class="nav-title">Past Continuous</div>
+  <div class="nav-score" id="scorePill">⭐ <span id="scoreDisplay">0</span> очков</div>
+</div>
+
+<div class="tabs-wrap">
+  <div class="tabs" id="tabsBar">
+    <button class="tab" data-sec="1"><span class="t-num">1</span>Введение</button>
+    <button class="tab" data-sec="2"><span class="t-num">2</span>Форма</button>
+    <button class="tab" data-sec="3"><span class="t-num">3</span>Употребление</button>
+    <button class="tab" data-sec="4"><span class="t-num"></span>Игры</button>
+    <button class="tab" data-sec="5"><span class="t-num">A</span>Упр. A</button>
+    <button class="tab" data-sec="6"><span class="t-num">B</span>Упр. B</button>
+    <button class="tab" data-sec="7"><span class="t-num">C</span>Упр. C</button>
+    <button class="tab" data-sec="8"><span class="t-num"></span>ДЗ</button>
+  </div>
+</div>
+
+<div class="hero" id="heroSection">
+  <div class="hero-content">
+    <span class="hero-badge">Интерактивный урок · Past Continuous</span>
+    <h1 id="heroTitle">Past <em>Continuous</em></h1>
+    <p class="subtitle">Что ты делал в конкретный момент в прошлом? 🎨</p>
+    <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1652358c5-ec87-44e7-97e0-7f619677dd03.png" alt="Девушка рассказывает подруге о прекрасном сне в парке" class="hero-img">
+    <div class="hero-stats">
+      <span class="stat-chip"> <b>3</b> раздела теории</span>
+      <span class="stat-chip"> <b>7</b> игр</span>
+      <span class="stat-chip"> <b>3</b> упражнения</span>
+      <span class="stat-chip"> <b>3</b> уровня ДЗ</span>
+      <span class="stat-chip">🏆 до <b>515</b> очков</span>
+    </div>
+    <button class="btn btn-start" onclick="startLesson()">🚀 Начать урок!</button>
+  </div>
+</div>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>was playing <em>✦</em> were walking <em>✦</em> was sitting <em>✦</em> were singing <em>✦</em> was shining <em>✦</em> was dreaming <em>✦</em> were repairing <em>✦</em> was raining <em>✦</em> PAST CONTINUOUS <em>✦</em>&nbsp;</span>
+  </div>
+</div>
+
+<!-- SECTION 1: Введение -->
+<div class="section" id="section1">
+  <div class="section-header">
+    <div class="section-number">1</div>
+    <h2 class="mask"><span>Введение: действие в процессе</span></h2>
+    <p>Past Continuous — что происходило в определённый момент в прошлом</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/187433d2e-93f1-4641-b6f2-9f32379b662c.png" alt="Человек сидит в парке, солнце светит, птицы поют" class="section-illustration rv">
+
+  <div class="theory-card tc-blue rv">
+    <h3>Что такое Past Continuous?</h3>
+    <p>Past Continuous («прошедшее длительное») показывает, что <b>в определённый момент в прошлом мы были в середине действия</b>. Действие уже началось, но ещё не закончилось.</p>
+    <div class="big-example">
+      <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/187433d2e-93f1-4641-b6f2-9f32379b662c.png" alt="Человек сидит в парке" class="ex-img">
+      <div class="ex-text">I <b>was sitting</b> in a park. The sun <b>was shining</b>, and the birds <b>were singing</b>.<span class="tr">Я сидел в парке. Солнце светило, и птицы пели.</span></div>
+    </div>
+    <div class="big-example">
+      <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/16ac54ea8-68d8-430d-9b62-628c1e773d47.png" alt="Дети играют и смеются в парке" class="ex-img">
+      <div class="ex-text">Children <b>were playing</b> and <b>laughing</b>.<span class="tr">Дети играли и смеялись.</span></div>
+    </div>
+    <p>Представь, что ты смотришь <b>видео из прошлого</b> — и видишь, что происходило в тот момент. Это и есть Past Continuous!</p>
+  </div>
+
+  <div class="theory-card tc-green rv">
+    <h3>Ключевая идея</h3>
+    <p>Past Continuous = <b>действие в процессе</b> в прошлом. Мы не знаем, когда оно началось и закончилось — важно, что оно <b>длилось</b> в тот момент.</p>
+    <div class="big-example">
+      <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1c143b547-1fc5-4fdc-a13c-b4dad6f5d837.png" alt="Мягкая музыка играет" class="ex-img">
+      <div class="ex-text">Soft music <b>was playing</b>.<span class="tr">Играла мягкая музыка (в тот момент).</span></div>
+    </div>
+    <div class="big-example">
+      <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/118724b25-de90-4a1f-947d-02a42979225e.png" alt="Люди гуляют в парке" class="ex-img">
+      <div class="ex-text">People <b>were walking</b> in the park.<span class="tr">Люди гуляли в парке.</span></div>
+    </div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(2)">Дальше →</button></div>
+</div>
+
+<!-- SECTION 2: Форма -->
+<div class="section" id="section2">
+  <div class="section-header">
+    <div class="section-number">2</div>
+    <h2 class="mask"><span>Форма: was/were + V-ing</span></h2>
+    <p>Прошедшее время глагола be + глагол с -ing</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/158bfe265-07f2-46fc-a6a7-f224437879b7.png" alt="Робот собирает блоки WAS WERE и ING" class="section-illustration rv">
+
+  <div class="theory-card tc-blue rv">
+    <h3>Формула Past Continuous</h3>
+    <p>Past Continuous = <b>was / were</b> (прошедшее время be) + <b>глагол с -ing</b>.</p>
+    <div class="formula">
+      <span class="f-block f-was">was / were<small>прошедшее be</small></span>
+      <span class="f-plus">+</span>
+      <span class="f-block f-ing">V-ing<small>глагол + ing</small></span>
+    </div>
+    <p><b>was</b> — для I, he, she, it. <b>were</b> — для you, we, they.</p>
+    <p>Чтобы сделать отрицание, добавь <b>not</b>: wasn't / weren't.</p>
+    <p>Чтобы задать вопрос, поменяй местами: <b>Was I playing?</b> <b>Were they walking?</b></p>
+  </div>
+
+  <div class="form-grid rv">
+    <div class="form-col pos">
+      <h4>Утверждение</h4>
+      <div class="fc-body">
+        <p>I / he / she / it <b>was playing</b></p>
+        <p>you / we / they <b>were playing</b></p>
+        <p>Soft music <b>was playing</b>.<span class="tr">Играла мягкая музыка.</span></p>
+        <p>People <b>were walking</b> in the park.<span class="tr">Люди гуляли в парке.</span></p>
+      </div>
+    </div>
+    <div class="form-col neg">
+      <h4>Отрицание</h4>
+      <div class="fc-body">
+        <p>I / he / she / it <b>wasn't playing</b></p>
+        <p>you / we / they <b>weren't playing</b></p>
+        <p>I <b>wasn't dreaming</b>. I really was in New York City.<span class="tr">Я не мечтал. Я действительно был в Нью-Йорке.</span></p>
+      </div>
+    </div>
+    <div class="form-col ques">
+      <h4>Вопрос</h4>
+      <div class="fc-body">
+        <p><b>Was</b> I / he / she / it <b>playing</b>?</p>
+        <p><b>Were</b> you / we / they <b>playing</b>?</p>
+        <p><b>Was</b> Matthew already <b>waiting</b> for you?<span class="tr">Мэттью уже ждал тебя?</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(3)">Дальше →</button></div>
+</div>
+
+<!-- SECTION 3: Употребление -->
+<div class="section" id="section3">
+  <div class="section-header">
+    <div class="section-number">3</div>
+    <h2 class="mask"><span>Употребление: действие длилось</span></h2>
+    <p>Когда использовать Past Continuous</p>
+  </div>
+
+  <div class="theory-card tc-orange rv">
+    <h3>Разговор Melanie и David</h3>
+    <p>Melanie звонила David вчера в три часа дня, но его не было дома. David объясняет, что он делал:</p>
+    <div class="big-example">
+      <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/155f7d57e-3ba2-4dec-b25b-4980a2afdaa9.png" alt="Два друга чинят машину в гараже" class="ex-img">
+      <div class="ex-text">Oh, I <b>was helping</b> Mike. We <b>were repairing</b> his car. It took ages. We <b>were working</b> on it all afternoon.<span class="tr">О, я помогал Майку. Мы чинили его машину. Это заняло вечность. Мы работали над ней весь день.</span></div>
+    </div>
+    <div class="big-example">
+      <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1fd8e0886-cbc5-4af1-a6b4-9adb1d0afeb1.png" alt="Идёт дождь, человек с зонтом" class="ex-img">
+      <div class="ex-text">It <b>was raining</b>. I hope you <b>weren't doing</b> it outside.<span class="tr">Шёл дождь. Надеюсь, вы не делали это на улице.</span></div>
+    </div>
+  </div>
+
+  <div class="theory-card tc-purple rv">
+    <h3>Когда использовать Past Continuous?</h3>
+    <p><b>1. Действие длилось в определённый момент в прошлом.</b></p>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">It <b>was raining</b> at three o'clock.<span class="tr">В три часа шёл дождь (дождь начался раньше и продолжался).</span></div>
+    </div>
+    <p><b>2. Действие длилось долго (весь день, весь вечер...).</b></p>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">We <b>were working</b> all afternoon.<span class="tr">Мы работали весь день (действие длилось долго).</span></div>
+    </div>
+  </div>
+
+  <div class="theory-card tc-coral rv">
+    <h3>Важно: только для действий!</h3>
+    <p>Past Continuous используем с <b>действиями</b> (глаголами действия). С глаголами состояния используем Past Simple.</p>
+    <div class="big-example">
+      <div class="ex-text" style="flex:1">I <b>didn't know</b> where you were. ✅<span class="tr">Я не знал, где ты был. (know — глагол состояния)</span></div>
+    </div>
+    <div class="big-example" style="background:#FFEDED;border-color:var(--coral)">
+      <div class="ex-text" style="flex:1">I <b>wasn't knowing</b> where you were. ❌<span class="tr">НЕПРАВИЛЬНО!</span></div>
+    </div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(4)"> К играм →</button></div>
+</div>
+
+<!-- SECTION 4: ИГРЫ -->
+<div class="section" id="section4">
+  <div class="section-header">
+    <div class="section-number">🎮</div>
+    <h2 class="mask"><span>7 интерактивных игр</span></h2>
+    <p>Отработай грамматику Past Continuous!</p>
+  </div>
+
+  <!-- GAME 1: Was/Were -->
+  <div class="game-card rv">
+    <h3>Игра 1: WAS или WERE?</h3>
+    <p class="g-instr">Смотри на подлежащее и нажимай правильную кнопку. +5 очков за верный ответ!</p>
+    <div class="hh-word" id="hhWord">I</div>
+    <div class="hh-btns">
+      <button class="btn btn-was" onclick="hhAnswer('was')">WAS</button>
+      <button class="btn btn-were" onclick="hhAnswer('were')">WERE</button>
+    </div>
+    <div class="g-status" id="hhStatus">Раунд 1 / 10</div>
+  </div>
+
+  <!-- GAME 2: Build sentence -->
+  <div class="game-card rv">
+    <h3>Игра 2: Собери предложение</h3>
+    <p class="g-instr">Нажимай на слова в правильном порядке, чтобы составить предложение в Past Continuous. +10 очков!</p>
+    <div class="build-answer" id="buildAnswer"></div>
+    <div class="build-sentence" id="buildWords"></div>
+    <div style="text-align:center;margin:20px 0">
+      <button class="btn btn-check" onclick="checkBuildSentence()" id="checkBuildBtn">Проверить</button>
+      <button class="btn btn-next" onclick="nextBuildSentence()" id="nextBuildBtn" style="display:none">Следующее →</button>
+    </div>
+    <div class="g-status" id="buildStatus">Предложение 1 / 5</div>
+  </div>
+
+  <!-- GAME 3: Find error -->
+  <div class="game-card rv">
+    <h3>Игра 3: Найди ошибку</h3>
+    <p class="g-instr">Найди и нажми на слово с ошибкой в предложении. +10 очков!</p>
+    <div class="error-sentence" id="errorSentence"></div>
+    <div class="g-status" id="errorStatus">Предложение 1 / 5</div>
+  </div>
+
+  <!-- GAME 4: Match picture -->
+  <div class="game-card rv">
+    <h3>Игра 4: Угадай действие</h3>
+    <p class="g-instr">Выбери правильное описание для картинки. +10 очков!</p>
+    <div style="text-align:center;margin:20px 0">
+      <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/187433d2e-93f1-4641-b6f2-9f32379b662c.png" alt="Действие" id="matchImage" style="max-width:400px;width:100%;border-radius:18px;border:4px solid var(--outline)">
+    </div>
+    <div class="match-grid" id="matchOptions"></div>
+    <div class="g-status" id="matchStatus">Картинка 1 / 4</div>
+  </div>
+
+  <!-- GAME 5: Question-answer -->
+  <div class="game-card rv">
+    <h3>Игра 5: Вопрос-ответ</h3>
+    <p class="g-instr">Выбери правильный ответ на вопрос в Past Continuous. +10 очков!</p>
+    <div class="qa-question" id="qaQuestion"></div>
+    <div class="qa-options" id="qaOptions"></div>
+    <div class="g-status" id="qaStatus">Вопрос 1 / 5</div>
+  </div>
+
+  <!-- GAME 6: Negative -->
+  <div class="game-card rv">
+    <h3>Игра 6: Преврати в отрицание</h3>
+    <p class="g-instr">Выбери правильное отрицательное предложение. Принимаются и сокращённая (wasn't/weren't), и полная (was not / were not) формы, если они соответствуют местоимению. +10 очков!</p>
+    <div class="neg-sentence" id="negSentence"></div>
+    <div class="neg-options" id="negOptions"></div>
+    <div class="g-status" id="negStatus">Предложение 1 / 5</div>
+  </div>
+
+  <!-- GAME 7: Fill gap -->
+  <div class="game-card rv">
+    <h3>Игра 7: Заполни пропуск</h3>
+    <p class="g-instr">Выбери правильную форму глагола для пропуска. +10 очков!</p>
+    <div class="gap-sentence" id="gapSentence"></div>
+    <div class="gap-options" id="gapOptions"></div>
+    <div class="g-status" id="gapStatus">Предложение 1 / 5</div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(5)">📝 К упражнениям →</button></div>
+</div>
+
+<!-- SECTION 5: Упражнение A -->
+<div class="section" id="section5">
+  <div class="section-header">
+    <div class="section-number">A</div>
+    <h2 class="mask"><span>Упражнение A: Что они делали?</span></h2>
+    <p>Сегодня 1 января. Что люди делали в полночь?</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1e8693604-0c97-457e-9910-eab9a2fffde9.png" alt="Люди празднуют Новый год" class="section-illustration rv">
+
+  <div class="exercise-card rv">
+    <h3>Напиши, что они делали в полночь</h3>
+    <div class="ex-inner">
+      <p class="ex-instr">Используй глаголы: <b>dance, drive, listen, watch, write</b>. Фразы: <b>an essay, his taxi, in the street, television, to a band</b>. Пример: Claire <b class="ok">was listening to a band.</b></p>
+      <div class="sentence-exercise" id="exA1"><b>1.</b> Trevor and Laura <input type="text" class="blank-input" id="exA1in" style="width:280px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exA2"><b>2.</b> Vicky and Rachel <input type="text" class="blank-input" id="exA2in" style="width:280px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exA3"><b>3.</b> Tom <input type="text" class="blank-input" id="exA3in" style="width:280px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exA4"><b>4.</b> Andrew <input type="text" class="blank-input" id="exA4in" style="width:280px" autocomplete="off"></div>
+    </div>
+    <button class="btn btn-check" onclick="checkA()">Проверить</button>
+    <div class="feedback" id="feedbackA"></div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(6)">Дальше →</button></div>
+</div>
+
+<!-- SECTION 6: Упражнение B -->
+<div class="section" id="section6">
+  <div class="section-header">
+    <div class="section-number">B</div>
+    <h2 class="mask"><span>Упражнение B: Диалог Jessica и Vicky</span></h2>
+    <p>Заполни диалог в Past Continuous</p>
+  </div>
+
+  <img src="https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1d789d7b7-94f2-413b-93db-86e3c7c79178.png" alt="Jessica и Vicky разговаривают" class="section-illustration rv">
+
+  <div class="exercise-card rv">
+    <h3>Диалог: Jessica и Vicky</h3>
+    <div class="chat">
+      <div class="bubble jessica"><span class="who">JESSICA</span><b class="ok">I was looking</b> (I / look) for you, Vicky. I'm afraid I've broken this dish.</div>
+      <div class="bubble vicky"><span class="who">VICKY</span>Oh no! What (1) <input type="text" class="blank-input" id="exB1in" autocomplete="off"> (you / do)?</div>
+      <div class="bubble jessica"><span class="who">JESSICA</span>(2) <input type="text" class="blank-input" id="exB2in" autocomplete="off"> (I / take) it into the kitchen. I bumped into Emma. (3) <input type="text" class="blank-input" id="exB3in" autocomplete="off"> (she / come) out just as (4) <input type="text" class="blank-input" id="exB4in" autocomplete="off"> (I / go) in.</div>
+      <div class="bubble vicky"><span class="who">VICKY</span>I expect it was your fault. (5) <input type="text" class="blank-input" id="exB5in" autocomplete="off"> (you / not / look) where (6) <input type="text" class="blank-input" id="exB6in" autocomplete="off"> (you / go).</div>
+      <div class="bubble jessica"><span class="who">JESSICA</span>Sorry. I'll buy you another one as soon as I have some money.</div>
+    </div>
+    <button class="btn btn-check" onclick="checkB()">Проверить</button>
+    <div class="feedback" id="feedbackB"></div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(7)">Дальше →</button></div>
+</div>
+
+<!-- SECTION 7: Упражнение C -->
+<div class="section" id="section7">
+  <div class="section-header">
+    <div class="section-number">C</div>
+    <h2 class="mask"><span>Упражнение C: Действие длилось долго</span></h2>
+    <p>Добавь предложение с Past Continuous</p>
+  </div>
+
+  <div class="exercise-card rv">
+    <h3>Скажи, что действие длилось долго</h3>
+    <div class="ex-inner">
+      <p class="ex-instr">Пример: You had to work yesterday. The work went on all day. → <b class="ok">I was working all day.</b></p>
+      <div class="sentence-exercise" id="exC1"><b>1.</b> You had to make phone calls. The calls went on all evening. → <input type="text" class="blank-input" id="exC1in" style="width:320px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exC2"><b>2.</b> You had to wait in the rain. The wait lasted for half an hour. → <input type="text" class="blank-input" id="exC2in" style="width:320px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exC3"><b>3.</b> You had to make sandwiches. This went on all afternoon. → <input type="text" class="blank-input" id="exC3in" style="width:320px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exC4"><b>4.</b> You had to sit in a traffic jam. You were there for two hours. → <input type="text" class="blank-input" id="exC4in" style="width:320px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="exC5"><b>5.</b> Your neighbour played loud music. This went on all night. → <input type="text" class="blank-input" id="exC5in" style="width:320px" autocomplete="off"></div>
+    </div>
+    <button class="btn btn-check" onclick="checkC()">Проверить</button>
+    <div class="feedback" id="feedbackC"></div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="goToSection(8)">🏠 К домашней работе →</button></div>
+</div>
+
+<!-- SECTION 8: HOMEWORK -->
+<div class="section" id="section8">
+  <div class="section-header">
+    <div class="section-number"></div>
+    <h2 class="mask"><span>Домашняя работа</span></h2>
+    <p>Выбери уровень сложности и проверь себя!</p>
+  </div>
+
+  <!-- EASY -->
+  <div class="hw-level easy rv">
+    <h3>🌱 Лёгкий уровень <span class="hw-badge easy">Easy</span> <span class="hw-score">до 40 очков</span></h3>
+    <p class="hw-desc">Базовые задания: выбери was/were и заполни простые пропуски.</p>
+    <div class="hw-inner">
+      <p style="margin-bottom:18px"><b>Часть 1. Выбери was или were:</b></p>
+      <div class="sentence-exercise" id="hwE1"><b>1.</b> I <select class="blank-input" id="hwE1sel" style="width:120px"><option value="">...</option><option value="was">was</option><option value="were">were</option></select> reading a book at 8 PM.</div>
+      <div class="sentence-exercise" id="hwE2"><b>2.</b> They <select class="blank-input" id="hwE2sel" style="width:120px"><option value="">...</option><option value="was">was</option><option value="were">were</option></select> playing football yesterday.</div>
+      <div class="sentence-exercise" id="hwE3"><b>3.</b> She <select class="blank-input" id="hwE3sel" style="width:120px"><option value="">...</option><option value="was">was</option><option value="were">were</option></select> cooking dinner when I arrived.</div>
+      <div class="sentence-exercise" id="hwE4"><b>4.</b> We <select class="blank-input" id="hwE4sel" style="width:120px"><option value="">...</option><option value="was">was</option><option value="were">were</option></select> watching TV all evening.</div>
+      <div class="sentence-exercise" id="hwE5"><b>5.</b> He <select class="blank-input" id="hwE5sel" style="width:120px"><option value="">...</option><option value="was">was</option><option value="were">were</option></select> sleeping at midnight.</div>
+
+      <p style="margin:22px 0 18px"><b>Часть 2. Заполни пропуск правильной формой:</b></p>
+      <div class="sentence-exercise" id="hwE6"><b>6.</b> I <input type="text" class="blank-input" id="hwE6in" style="width:200px" autocomplete="off"> (walk) home when it started to rain.</div>
+      <div class="sentence-exercise" id="hwE7"><b>7.</b> They <input type="text" class="blank-input" id="hwE7in" style="width:200px" autocomplete="off"> (dance) at the party all night.</div>
+      <div class="sentence-exercise" id="hwE8"><b>8.</b> She <input type="text" class="blank-input" id="hwE8in" style="width:200px" autocomplete="off"> (not / listen) to the teacher.</div>
+    </div>
+    <button class="btn btn-check" onclick="checkHWEasy()">✅ Проверить лёгкий уровень</button>
+    <div class="feedback" id="feedbackHWEasy"></div>
+  </div>
+
+  <!-- MEDIUM -->
+  <div class="hw-level medium rv">
+    <h3> Средний уровень <span class="hw-badge medium">Medium</span> <span class="hw-score">до 40 очков</span></h3>
+    <p class="hw-desc">Переведи предложения и составь их из слов.</p>
+    <div class="hw-inner">
+      <p style="margin-bottom:18px"><b>Часть 1. Переведи на английский (Past Continuous):</b></p>
+      <div class="sentence-exercise" id="hwM1"><b>1.</b> Я читал книгу вчера в 8 вечера. → <input type="text" class="blank-input" id="hwM1in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwM2"><b>2.</b> Они играли в футбол, когда пошёл дождь. → <input type="text" class="blank-input" id="hwM2in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwM3"><b>3.</b> Она не спала в полночь. → <input type="text" class="blank-input" id="hwM3in" style="width:340px" autocomplete="off"></div>
+
+      <p style="margin:22px 0 18px"><b>Часть 2. Составь предложение из слов:</b></p>
+      <div class="sentence-exercise" id="hwM4"><b>4.</b> (we / watch / a film / at 9 PM) → <input type="text" class="blank-input" id="hwM4in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwM5"><b>5.</b> (he / not / work / yesterday afternoon) → <input type="text" class="blank-input" id="hwM5in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwM6"><b>6.</b> (you / sleep / when I called?) → <input type="text" class="blank-input" id="hwM6in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwM7"><b>7.</b> (they / travel / to Paris last summer) → <input type="text" class="blank-input" id="hwM7in" style="width:340px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwM8"><b>8.</b> (the children / play / in the garden) → <input type="text" class="blank-input" id="hwM8in" style="width:340px" autocomplete="off"></div>
+    </div>
+    <button class="btn btn-check" onclick="checkHWMedium()">✅ Проверить средний уровень</button>
+    <div class="feedback" id="feedbackHWMedium"></div>
+  </div>
+
+  <!-- HARD -->
+  <div class="hw-level hard rv">
+    <h3>🌳 Сложный уровень <span class="hw-badge hard">Hard</span> <span class="hw-score">до 50 очков</span></h3>
+    <p class="hw-desc">Исправь ошибки в тексте и напиши свой рассказ.</p>
+    <div class="hw-inner">
+      <p style="margin-bottom:18px"><b>Часть 1. Найди и исправь ошибки (напиши правильный вариант):</b></p>
+      <div class="sentence-exercise" id="hwH1"><b>1.</b> I were reading a book. → <input type="text" class="blank-input" id="hwH1in" style="width:300px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwH2"><b>2.</b> They was playing football. → <input type="text" class="blank-input" id="hwH2in" style="width:300px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwH3"><b>3.</b> She weren't cooking dinner. → <input type="text" class="blank-input" id="hwH3in" style="width:300px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwH4"><b>4.</b> We was watching TV. → <input type="text" class="blank-input" id="hwH4in" style="width:300px" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwH5"><b>5.</b> He were sleeping at midnight. → <input type="text" class="blank-input" id="hwH5in" style="width:300px" autocomplete="off"></div>
+
+      <p style="margin:22px 0 18px"><b>Часть 2. Напиши 2 предложения о том, что ты делал вчера в 7 вечера (Past Continuous):</b></p>
+      <div class="sentence-exercise" id="hwH6"><b>6.</b> <input type="text" class="blank-input" id="hwH6in" style="width:90%" autocomplete="off"></div>
+      <div class="sentence-exercise" id="hwH7"><b>7.</b> <input type="text" class="blank-input" id="hwH7in" style="width:90%" autocomplete="off"></div>
+    </div>
+    <button class="btn btn-check" onclick="checkHWHard()">✅ Проверить сложный уровень</button>
+    <div class="feedback" id="feedbackHWHard"></div>
+  </div>
+
+  <div class="center"><button class="btn btn-next" onclick="showResults()">🏆 Результаты →</button></div>
+</div>
+
+<!-- RESULTS -->
+<div class="section" id="sectionResults">
+  <div class="section-header">
+    <h2 class="mask" style="font-family:var(--disp);font-weight:900;font-size:clamp(2.2rem,5vw,3.2rem)"><span>Урок пройден!</span></h2>
+    <p>Past Continuous — ты молодец!</p>
+  </div>
+  <div class="results-card rv">
+    <div class="results-emoji" id="resultsEmoji"></div>
+    <h2 id="resultsTitle">Отличная работа!</h2>
+    <div class="results-score" id="resultsScore">0 очков</div>
+    <div class="results-stars" id="resultsStars"></div>
+    <div class="results-details" id="resultsDetails">Ты отлично справился!</div>
+    <button class="btn btn-restart" onclick="restartLesson()">Пройти ещё раз</button>
+  </div>
+</div>
+
+<footer>Сделано с любовью для изучения английского · <b>Past Continuous</b> · Действие в процессе в прошлом!</footer>
+
+<script>
+let score = 0, currentSection = 0;
+const TOTAL = 8, MAX_SCORE = 515;
+const awarded = {A:false, B:false, C:false, HWEasy:false, HWMedium:false, HWHard:false};
+const visited = new Set();
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function updateProgress(){
+  document.getElementById('progressFill').style.width = (currentSection / TOTAL) * 100 + '%';
+  document.querySelectorAll('.tab').forEach(t=>{
+    const sec = parseInt(t.dataset.sec);
+    t.classList.toggle('on', sec === currentSection);
+    t.classList.toggle('done', visited.has(sec) && sec !== currentSection);
+  });
+}
+function addScore(n){
+  score += n;
+  document.getElementById('scoreDisplay').textContent = score;
+  const pill = document.getElementById('scorePill');
+  pill.classList.remove('pop'); void pill.offsetWidth; pill.classList.add('pop');
+}
+function startLesson(){ document.getElementById('heroSection').style.display = 'none'; showSection(1); }
+function showSection(n){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  const el = document.getElementById('section' + n);
+  if(el) el.classList.add('active');
+  currentSection = (typeof n === 'number') ? n : TOTAL;
+  visited.add(currentSection);
+  updateProgress(); observeReveals(el);
+  window.scrollTo({top:0, behavior: RM ? 'auto' : 'smooth'});
+}
+function goToSection(n){ if(!visited.has(n)) addScore(10); showSection(n); }
+function normalize(s){ return String(s).trim().toLowerCase().replace(/[.,!?;:'']/g,'').replace(/\s+/g,' '); }
+function markRow(el, ok){
+  const parent = el.closest('.sentence-exercise') || el.closest('.bubble');
+  if(parent){ parent.classList.remove('correct','wrong'); parent.classList.add(ok?'correct':'wrong'); }
+  el.classList.remove('correct-input','wrong-input');
+  el.classList.add(ok?'correct-input':'wrong-input');
+}
+function showFeedback(id, correct, total, hint){
+  const fb = document.getElementById(id);
+  if(correct === total){ fb.className='feedback show success'; fb.innerHTML='Отлично! Все ' + total + ' — верно!'; }
+  else { fb.className='feedback show info'; fb.innerHTML='Верно: <b>' + correct + ' / ' + total + '</b>. ' + hint; }
+}
+
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    const sec = parseInt(t.dataset.sec);
+    if(!visited.has(sec)) addScore(5);
+    showSection(sec);
+  });
+});
+
+(function(){
+  if(RM) return;
+  const el = document.getElementById('heroTitle');
+  const html = el.innerHTML;
+  const text = el.textContent;
+  const glyphs = 'PASTCONTINUOUS';
+  let frame = 0;
+  const timer = setInterval(()=>{
+    frame++;
+    const resolved = Math.floor(frame / 2.5);
+    let out = '';
+    for(let i=0;i<text.length;i++){
+      const ch = text[i];
+      if(ch === ' '){ out += ' '; continue; }
+      out += (i < resolved) ? ch : glyphs[Math.floor(Math.random()*glyphs.length)];
+    }
+    el.textContent = out;
+    if(resolved >= text.length){ clearInterval(timer); el.innerHTML = html; }
+  }, 40);
+})();
+
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+},{threshold:.12}) : null;
+function observeReveals(scope){
+  (scope || document).querySelectorAll('.rv, .section-header').forEach(el=>{
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+}
+observeReveals(document);
+
+/* GAME 1: was/were */
+const hhRounds = [
+  {q:'I', a:'was'}, {q:'SHE', a:'was'}, {q:'THEY', a:'were'}, {q:'MY DAD', a:'was'}, {q:'WE', a:'were'},
+  {q:'IT', a:'was'}, {q:'YOU', a:'were'}, {q:'EMMA AND TOM', a:'were'}, {q:'THE CAT', a:'was'}, {q:'MY FRIENDS', a:'were'}
+];
+let hhIdx = 0, hhLock = false;
+function hhAnswer(v){
+  if(hhLock || hhIdx >= hhRounds.length) return;
+  hhLock = true;
+  const word = document.getElementById('hhWord');
+  const ok = v === hhRounds[hhIdx].a;
+  word.classList.add(ok ? 'good' : 'bad');
+  if(ok) addScore(5);
+  setTimeout(()=>{
+    word.classList.remove('good','bad');
+    hhIdx++;
+    if(hhIdx >= hhRounds.length){
+      word.textContent = 'Готово!';
+      document.getElementById('hhStatus').textContent = 'Игра окончена! Отличная работа!';
+    } else {
+      word.textContent = hhRounds[hhIdx].q;
+      document.getElementById('hhStatus').textContent = 'Раунд ' + (hhIdx+1) + ' / 10';
+    }
+    hhLock = false;
+  }, RM ? 50 : 450);
+}
+
+/* GAME 2: Build sentence */
+const buildSentences = [
+  {words:['I','was','reading','a','book'], correct:'I was reading a book'},
+  {words:['They','were','playing','football'], correct:'They were playing football'},
+  {words:['She','was','cooking','dinner'], correct:'She was cooking dinner'},
+  {words:['We','were','watching','TV'], correct:'We were watching TV'},
+  {words:['He','was','sleeping'], correct:'He was sleeping'}
+];
+let buildIdx = 0, buildSelected = [];
+function initBuildSentence(){
+  buildSelected = [];
+  document.getElementById('buildAnswer').innerHTML = '';
+  document.getElementById('checkBuildBtn').style.display = 'inline-flex';
+  document.getElementById('nextBuildBtn').style.display = 'none';
+  const words = [...buildSentences[buildIdx].words].sort(()=>Math.random()-.5);
+  const container = document.getElementById('buildWords');
+  container.innerHTML = '';
+  words.forEach((w,i)=>{
+    const chip = document.createElement('div');
+    chip.className = 'word-chip';
+    chip.textContent = w;
+    chip.dataset.word = w;
+    chip.dataset.idx = i;
+    chip.onclick = ()=>selectBuildWord(chip);
+    container.appendChild(chip);
+  });
+  document.getElementById('buildStatus').textContent = 'Предложение ' + (buildIdx+1) + ' / 5';
+}
+function selectBuildWord(chip){
+  if(chip.classList.contains('placed')) return;
+  chip.classList.add('placed');
+  buildSelected.push(chip.dataset.word);
+  const answer = document.getElementById('buildAnswer');
+  const placed = document.createElement('div');
+  placed.className = 'word-chip';
+  placed.textContent = chip.dataset.word;
+  placed.onclick = ()=>{
+    placed.remove();
+    chip.classList.remove('placed');
+    const idx = buildSelected.lastIndexOf(chip.dataset.word);
+    if(idx !== -1) buildSelected.splice(idx,1);
+  };
+  answer.appendChild(placed);
+}
+function checkBuildSentence(){
+  const userAnswer = buildSelected.join(' ');
+  const correct = buildSentences[buildIdx].correct;
+  const answerDiv = document.getElementById('buildAnswer');
+  if(userAnswer === correct){
+    answerDiv.style.borderColor = 'var(--green)';
+    answerDiv.style.background = '#F0FFF6';
+    addScore(10);
+  } else {
+    answerDiv.style.borderColor = 'var(--coral)';
+    answerDiv.style.background = '#FFEDED';
+  }
+  document.getElementById('checkBuildBtn').style.display = 'none';
+  document.getElementById('nextBuildBtn').style.display = 'inline-flex';
+}
+function nextBuildSentence(){
+  buildIdx++;
+  if(buildIdx >= buildSentences.length){
+    document.getElementById('buildWords').innerHTML = '<p style="font-size:1.5rem;font-weight:900;color:var(--green)">🎉 Все предложения собраны!</p>';
+    document.getElementById('buildAnswer').style.display = 'none';
+    document.getElementById('nextBuildBtn').style.display = 'none';
+    document.getElementById('buildStatus').textContent = 'Игра окончена!';
+  } else {
+    document.getElementById('buildAnswer').style.display = 'flex';
+    document.getElementById('buildAnswer').style.borderColor = 'var(--outline)';
+    document.getElementById('buildAnswer').style.background = '#fff';
+    initBuildSentence();
+  }
+}
+initBuildSentence();
+
+/* GAME 3: Find error */
+const errorSentences = [
+  {sentence:[{text:'I',correct:false},{text:'were',correct:true},{text:'reading',correct:false},{text:'a',correct:false},{text:'book',correct:false}], explanation:'I was reading (не I were)'},
+  {sentence:[{text:'They',correct:false},{text:'was',correct:true},{text:'playing',correct:false},{text:'football',correct:false}], explanation:'They were playing (не They was)'},
+  {sentence:[{text:'She',correct:false},{text:'were',correct:true},{text:'cooking',correct:false}], explanation:'She was cooking (не She were)'},
+  {sentence:[{text:'We',correct:false},{text:'was',correct:true},{text:'watching',correct:false},{text:'TV',correct:false}], explanation:'We were watching (не We was)'},
+  {sentence:[{text:'He',correct:false},{text:'were',correct:true},{text:'sleeping',correct:false}], explanation:'He was sleeping (не He were)'}
+];
+let errorIdx = 0;
+function initErrorSentence(){
+  const container = document.getElementById('errorSentence');
+  container.innerHTML = '';
+  errorSentences[errorIdx].sentence.forEach((word,i)=>{
+    const span = document.createElement('span');
+    span.className = 'error-word';
+    span.textContent = word.text;
+    span.onclick = ()=>checkErrorWord(span, word.correct, i);
+    container.appendChild(span);
+  });
+  document.getElementById('errorStatus').textContent = 'Предложение ' + (errorIdx+1) + ' / 5';
+}
+function checkErrorWord(span, isCorrect, idx){
+  if(span.classList.contains('correct') || span.classList.contains('wrong')) return;
+  if(isCorrect){
+    span.classList.add('correct');
+    addScore(10);
+    setTimeout(()=>{
+      errorIdx++;
+      if(errorIdx >= errorSentences.length){
+        document.getElementById('errorSentence').innerHTML = '<p style="font-size:1.5rem;font-weight:900;color:var(--green)">🎉 Все ошибки найдены!</p>';
+        document.getElementById('errorStatus').textContent = 'Игра окончена!';
+      } else {
+        initErrorSentence();
+      }
+    }, 1000);
+  } else {
+    span.classList.add('wrong');
+  }
+}
+initErrorSentence();
+
+/* GAME 4: Match picture */
+const matchPictures = [
+  {image:'https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/187433d2e-93f1-4641-b6f2-9f32379b662c.png', correct:'I was sitting in a park', options:['I was sitting in a park','They were dancing','She was cooking','We were sleeping']},
+  {image:'https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/16ac54ea8-68d8-430d-9b62-628c1e773d47.png', correct:'Children were playing', options:['He was reading','Children were playing','I was driving','She was singing']},
+  {image:'https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/155f7d57e-3ba2-4dec-b25b-4980a2afdaa9.png', correct:'They were repairing a car', options:['We were watching TV','They were repairing a car','I was eating','She was running']},
+  {image:'https://image.qwenlm.ai/public_source/a080118e-f518-4d52-81bd-9624f37e7233/1fd8e0886-cbc5-4af1-a6b4-9adb1d0afeb1.png', correct:'It was raining', options:['They were dancing','He was sleeping','It was raining','We were cooking']}
+];
+let matchIdx = 0;
+function initMatchPicture(){
+  document.getElementById('matchImage').src = matchPictures[matchIdx].image;
+  const container = document.getElementById('matchOptions');
+  container.innerHTML = '';
+  const options = [...matchPictures[matchIdx].options].sort(()=>Math.random()-.5);
+  options.forEach(opt=>{
+    const div = document.createElement('div');
+    div.className = 'match-item';
+    div.innerHTML = '<div class="match-text">'+opt+'</div>';
+    div.onclick = ()=>checkMatchOption(div, opt);
+    container.appendChild(div);
+  });
+  document.getElementById('matchStatus').textContent = 'Картинка ' + (matchIdx+1) + ' / 4';
+}
+function checkMatchOption(div, option){
+  if(div.classList.contains('correct') || div.classList.contains('wrong')) return;
+  const correct = matchPictures[matchIdx].correct;
+  if(option === correct){
+    div.classList.add('correct');
+    addScore(10);
+    setTimeout(()=>{
+      matchIdx++;
+      if(matchIdx >= matchPictures.length){
+        document.getElementById('matchOptions').innerHTML = '<p style="font-size:1.5rem;font-weight:900;color:var(--green);text-align:center;grid-column:1/-1"> Все картинки угаданы!</p>';
+        document.getElementById('matchStatus').textContent = 'Игра окончена!';
+      } else {
+        initMatchPicture();
+      }
+    }, 1000);
+  } else {
+    div.classList.add('wrong');
+  }
+}
+initMatchPicture();
+
+/* GAME 5: Question-answer */
+const qaQuestions = [
+  {question:'What were you doing at 8 PM yesterday?', correct:'I was watching TV', options:['I was watching TV','I am watching TV','I watched TV','I watch TV']},
+  {question:'Were they playing football?', correct:'Yes, they were', options:['Yes, they were','Yes, they was','No, they wasn\'t','Yes, they are']},
+  {question:'Was she cooking dinner?', correct:'No, she wasn\'t', options:['No, she wasn\'t','No, she weren\'t','Yes, she were','No, she isn\'t']},
+  {question:'What was he doing?', correct:'He was sleeping', options:['He was sleeping','He is sleeping','He sleeps','He slept']},
+  {question:'Were you reading a book?', correct:'Yes, I was', options:['Yes, I was','Yes, I were','No, I wasn\'t','Yes, I am']}
+];
+let qaIdx = 0;
+function initQAQuestion(){
+  document.getElementById('qaQuestion').textContent = qaQuestions[qaIdx].question;
+  const container = document.getElementById('qaOptions');
+  container.innerHTML = '';
+  const options = [...qaQuestions[qaIdx].options].sort(()=>Math.random()-.5);
+  options.forEach(opt=>{
+    const div = document.createElement('div');
+    div.className = 'qa-option';
+    div.textContent = opt;
+    div.onclick = ()=>checkQAOption(div, opt);
+    container.appendChild(div);
+  });
+  document.getElementById('qaStatus').textContent = 'Вопрос ' + (qaIdx+1) + ' / 5';
+}
+function checkQAOption(div, option){
+  if(div.classList.contains('correct') || div.classList.contains('wrong')) return;
+  const correct = qaQuestions[qaIdx].correct;
+  if(option === correct){
+    div.classList.add('correct');
+    addScore(10);
+    setTimeout(()=>{
+      qaIdx++;
+      if(qaIdx >= qaQuestions.length){
+        document.getElementById('qaOptions').innerHTML = '<p style="font-size:1.5rem;font-weight:900;color:var(--green);text-align:center;grid-column:1/-1">🎉 Все вопросы отвечены!</p>';
+        document.getElementById('qaStatus').textContent = 'Игра окончена!';
+      } else {
+        initQAQuestion();
+      }
+    }, 1000);
+  } else {
+    div.classList.add('wrong');
+  }
+}
+initQAQuestion();
+
+/* GAME 6: Negative — теперь принимаем и сокращённую, и полную форму */
+const negSentences = [
+  {
+    sentence:'I was reading a book',
+    correct:['I wasn\'t reading a book','I was not reading a book'],
+    options:['I wasn\'t reading a book','I weren\'t reading a book','I not was reading a book','I was not reading a book']
+  },
+  {
+    sentence:'They were playing football',
+    correct:['They weren\'t playing football','They were not playing football'],
+    options:['They wasn\'t playing football','They weren\'t playing football','They not were playing football','They were not playing football']
+  },
+  {
+    sentence:'She was cooking dinner',
+    correct:['She wasn\'t cooking dinner','She was not cooking dinner'],
+    options:['She wasn\'t cooking dinner','She weren\'t cooking dinner','She not was cooking dinner','She was not cooking dinner']
+  },
+  {
+    sentence:'We were watching TV',
+    correct:['We weren\'t watching TV','We were not watching TV'],
+    options:['We wasn\'t watching TV','We weren\'t watching TV','We not were watching TV','We were not watching TV']
+  },
+  {
+    sentence:'He was sleeping',
+    correct:['He wasn\'t sleeping','He was not sleeping'],
+    options:['He wasn\'t sleeping','He weren\'t sleeping','He not was sleeping','He was not sleeping']
+  }
+];
+let negIdx = 0;
+function initNegSentence(){
+  document.getElementById('negSentence').textContent = negSentences[negIdx].sentence;
+  const container = document.getElementById('negOptions');
+  container.innerHTML = '';
+  const options = [...negSentences[negIdx].options].sort(()=>Math.random()-.5);
+  options.forEach(opt=>{
+    const div = document.createElement('div');
+    div.className = 'neg-option';
+    div.textContent = opt;
+    div.onclick = ()=>checkNegOption(div, opt);
+    container.appendChild(div);
+  });
+  document.getElementById('negStatus').textContent = 'Предложение ' + (negIdx+1) + ' / 5';
+}
+function checkNegOption(div, option){
+  if(div.classList.contains('correct') || div.classList.contains('wrong')) return;
+  const correctOptions = negSentences[negIdx].correct;
+  if(correctOptions.includes(option)){
+    div.classList.add('correct');
+    addScore(10);
+    setTimeout(()=>{
+      negIdx++;
+      if(negIdx >= negSentences.length){
+        document.getElementById('negOptions').innerHTML = '<p style="font-size:1.5rem;font-weight:900;color:var(--green)">🎉 Все отрицания созданы!</p>';
+        document.getElementById('negStatus').textContent = 'Игра окончена!';
+      } else {
+        initNegSentence();
+      }
+    }, 1000);
+  } else {
+    div.classList.add('wrong');
+  }
+}
+initNegSentence();
+
+/* GAME 7: Fill gap */
+const gapSentences = [
+  {sentence:'I ___ reading a book', correct:'was', options:['was','were','am','is']},
+  {sentence:'They ___ playing football', correct:'were', options:['was','were','are','is']},
+  {sentence:'She ___ cooking dinner', correct:'was', options:['were','was','is','are']},
+  {sentence:'We ___ watching TV', correct:'were', options:['was','were','are','is']},
+  {sentence:'He ___ sleeping', correct:'was', options:['were','was','is','are']}
+];
+let gapIdx = 0;
+function initGapSentence(){
+  document.getElementById('gapSentence').innerHTML = gapSentences[gapIdx].sentence.replace('___','<span class="gap">___</span>');
+  const container = document.getElementById('gapOptions');
+  container.innerHTML = '';
+  const options = [...gapSentences[gapIdx].options].sort(()=>Math.random()-.5);
+  options.forEach(opt=>{
+    const div = document.createElement('div');
+    div.className = 'gap-option';
+    div.textContent = opt;
+    div.onclick = ()=>checkGapOption(div, opt);
+    container.appendChild(div);
+  });
+  document.getElementById('gapStatus').textContent = 'Предложение ' + (gapIdx+1) + ' / 5';
+}
+function checkGapOption(div, option){
+  if(div.classList.contains('correct') || div.classList.contains('wrong')) return;
+  const correct = gapSentences[gapIdx].correct;
+  if(option === correct){
+    div.classList.add('correct');
+    document.querySelector('.gap').textContent = option;
+    document.querySelector('.gap').style.borderBottomColor = 'var(--green)';
+    document.querySelector('.gap').style.color = 'var(--green)';
+    addScore(10);
+    setTimeout(()=>{
+      gapIdx++;
+      if(gapIdx >= gapSentences.length){
+        document.getElementById('gapOptions').innerHTML = '<p style="font-size:1.5rem;font-weight:900;color:var(--green)">🎉 Все пропуски заполнены!</p>';
+        document.getElementById('gapStatus').textContent = 'Игра окончена!';
+      } else {
+        initGapSentence();
+      }
+    }, 1000);
+  } else {
+    div.classList.add('wrong');
+  }
+}
+initGapSentence();
+
+/* EXERCISE A */
+const ansA = {
+  exA1in:['were dancing in the street','were dancing'],
+  exA2in:['were watching television','were watching tv'],
+  exA3in:['was driving his taxi','was driving'],
+  exA4in:['was writing an essay','was writing']
+};
+function checkA(){
+  let c = 0, t = Object.keys(ansA).length;
+  for(const k in ansA){
+    const inp = document.getElementById(k);
+    const ok = ansA[k].some(v => normalize(v) === normalize(inp.value));
+    markRow(inp, ok); if(ok) c++;
+  }
+  if(!awarded.A){ addScore(c*5); awarded.A = true; }
+  showFeedback('feedbackA', c, t, 'Подсказка: was/were + V-ing. Например: <b>They were dancing in the street.</b>');
+}
+
+/* EXERCISE B */
+const ansB = {
+  exB1in:['were you doing'],
+  exB2in:['i was taking'],
+  exB3in:['she was coming'],
+  exB4in:['i was going'],
+  exB5in:['you werent looking','you were not looking'],
+  exB6in:['you were going']
+};
+function checkB(){
+  let c = 0, t = Object.keys(ansB).length;
+  for(const k in ansB){
+    const inp = document.getElementById(k);
+    const ok = ansB[k].some(v => normalize(v) === normalize(inp.value));
+    markRow(inp, ok); if(ok) c++;
+  }
+  if(!awarded.B){ addScore(c*5); awarded.B = true; }
+  showFeedback('feedbackB', c, t, 'Помни: was/were + V-ing. Вопрос: Were you doing? Отрицание: you weren\'t looking.');
+}
+
+/* EXERCISE C */
+const ansC = {
+  exC1in:['i was making phone calls all evening','i was making phone calls','i was phoning all evening'],
+  exC2in:['i was waiting in the rain for half an hour','i was waiting in the rain'],
+  exC3in:['i was making sandwiches all afternoon','i was making sandwiches'],
+  exC4in:['i was sitting in a traffic jam for two hours','i was sitting in a traffic jam'],
+  exC5in:['my neighbour was playing loud music all night','he was playing loud music all night']
+};
+function checkC(){
+  let c = 0, t = Object.keys(ansC).length;
+  for(const k in ansC){
+    const inp = document.getElementById(k);
+    const ok = ansC[k].some(v => normalize(v) === normalize(inp.value));
+    markRow(inp, ok); if(ok) c++;
+  }
+  if(!awarded.C){ addScore(c*5); awarded.C = true; }
+  showFeedback('feedbackC', c, t, 'Past Continuous показывает, что действие длилось долго: was/were + V-ing + all day/evening/night.');
+}
+
+/* HOMEWORK EASY */
+const hwEasy = {
+  hwE1sel:'was', hwE2sel:'were', hwE3sel:'was', hwE4sel:'were', hwE5sel:'was',
+  hwE6in:['was walking'], hwE7in:['were dancing'], hwE8in:['wasnt listening','was not listening']
+};
+function checkHWEasy(){
+  let c = 0, t = Object.keys(hwEasy).length;
+  for(const k in hwEasy){
+    const el = document.getElementById(k);
+    let ok = false;
+    if(el.tagName === 'SELECT'){
+      ok = el.value === hwEasy[k];
+      markRow(el, ok);
+    } else {
+      ok = hwEasy[k].some(v => normalize(v) === normalize(el.value));
+      markRow(el, ok);
+    }
+    if(ok) c++;
+  }
+  if(!awarded.HWEasy){ addScore(c*5); awarded.HWEasy = true; }
+  showFeedback('feedbackHWEasy', c, t, 'Помни: was — для I/he/she/it, were — для you/we/they.');
+}
+
+/* HOMEWORK MEDIUM */
+const hwMedium = {
+  hwM1in:['i was reading a book yesterday at 8 pm','i was reading a book at 8 pm yesterday'],
+  hwM2in:['they were playing football when it started to rain','they were playing football when it began to rain'],
+  hwM3in:['she wasnt sleeping at midnight','she was not sleeping at midnight','she was not sleeping at 12'],
+  hwM4in:['we were watching a film at 9 pm','we were watching a film at 9pm'],
+  hwM5in:['he wasnt working yesterday afternoon','he was not working yesterday afternoon'],
+  hwM6in:['were you sleeping when i called','were you sleeping when i phoned'],
+  hwM7in:['they were travelling to paris last summer','they were traveling to paris last summer'],
+  hwM8in:['the children were playing in the garden','children were playing in the garden']
+};
+function checkHWMedium(){
+  let c = 0, t = Object.keys(hwMedium).length;
+  for(const k in hwMedium){
+    const inp = document.getElementById(k);
+    const ok = hwMedium[k].some(v => normalize(v) === normalize(inp.value));
+    markRow(inp, ok); if(ok) c++;
+  }
+  if(!awarded.HWMedium){ addScore(c*5); awarded.HWMedium = true; }
+  showFeedback('feedbackHWMedium', c, t, 'Помни порядок слов: подлежащее + was/were + V-ing + дополнение.');
+}
+
+/* HOMEWORK HARD */
+const hwHard = {
+  hwH1in:['i was reading a book'],
+  hwH2in:['they were playing football'],
+  hwH3in:['she wasnt cooking dinner','she was not cooking dinner'],
+  hwH4in:['we were watching tv'],
+  hwH5in:['he was sleeping at midnight','he was sleeping']
+};
+function checkHWHard(){
+  let c = 0, t = Object.keys(hwHard).length;
+  for(const k in hwHard){
+    const inp = document.getElementById(k);
+    const ok = hwHard[k].some(v => normalize(v) === normalize(inp.value));
+    markRow(inp, ok); if(ok) c++;
+  }
+  /* Части 6 и 7 — свободные ответы: проверяем, что есть was/were + V-ing */
+  const hwH6in = document.getElementById('hwH6in');
+  const hwH7in = document.getElementById('hwH7in');
+  const freeRe = /\b(was|were)\s+\w+ing\b/i;
+  let freeCorrect = 0;
+  if(hwH6in && hwH6in.value.trim().length > 5 && freeRe.test(hwH6in.value)){
+    freeCorrect++; hwH6in.classList.add('correct-input');
+  } else if(hwH6in){ hwH6in.classList.add('wrong-input'); }
+  if(hwH7in && hwH7in.value.trim().length > 5 && freeRe.test(hwH7in.value)){
+    freeCorrect++; hwH7in.classList.add('correct-input');
+  } else if(hwH7in){ hwH7in.classList.add('wrong-input'); }
+  c += freeCorrect;
+  t += 2;
+
+  if(!awarded.HWHard){ addScore(c*5); awarded.HWHard = true; }
+  showFeedback('feedbackHWHard', c, t, 'Проверяй соответствие was/were местоимению. Свободные ответы засчитываются, если есть was/were + V-ing.');
+}
+
+function showResults(){
+  if(!visited.has(9)) addScore(10);
+  visited.add(9);
+  showSection('Results');
+  const pct = Math.min(score / MAX_SCORE, 1);
+  document.getElementById('resultsScore').textContent = score + ' очков';
+  const e = document.getElementById('resultsEmoji'), t = document.getElementById('resultsTitle'),
+        s = document.getElementById('resultsStars'), d = document.getElementById('resultsDetails');
+  if(pct >= .9){ e.textContent='🏆'; t.textContent='Великолепно!'; s.textContent='⭐⭐⭐⭐⭐'; d.textContent='Ты полностью освоил Past Continuous!'; }
+  else if(pct >= .7){ e.textContent='🥳'; t.textContent='Отличная работа!'; s.textContent='⭐⭐⭐⭐'; d.textContent='Ты отлично понимаешь Past Continuous!'; }
+  else if(pct >= .5){ e.textContent=''; t.textContent='Хорошо!'; s.textContent='⭐⭐⭐'; d.textContent='Неплохо! Повтори теорию и попробуй ещё раз.'; }
+  else { e.textContent='💪'; t.textContent='Продолжай!'; s.textContent='⭐⭐'; d.textContent='Вернись к разделам 1–3 и попробуй снова!'; }
+  if(pct >= .7 && !RM) launchConfetti();
+}
+function launchConfetti(){
+  const colors = ['#2D9CDB','#FF7AB6','#FFC93C','#27AE60','#9B51E0','#FF6B6B'];
+  for(let i=0;i<90;i++){
+    const p = document.createElement('div');
+    p.className = 'confetti-piece';
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration = (2.2 + Math.random()*2) + 's';
+    p.style.animationDelay = (Math.random()*0.8) + 's';
+    p.style.borderRadius = Math.random() > .5 ? '50%' : '3px';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(), 5200);
+  }
+}
+
+function restartLesson(){
+  score = 0;
+  document.getElementById('scoreDisplay').textContent = '0';
+  for(const k in awarded) awarded[k] = false;
+  visited.clear();
+  hhIdx = 0; hhLock = false; buildIdx = 0; errorIdx = 0; matchIdx = 0; qaIdx = 0; negIdx = 0; gapIdx = 0;
+  document.getElementById('hhWord').textContent = 'I';
+  document.getElementById('hhStatus').textContent = 'Раунд 1 / 10';
+  document.querySelectorAll('.blank-input').forEach(el=>{
+    el.value=''; el.classList.remove('correct-input','wrong-input');
+    if(el.tagName === 'SELECT') el.selectedIndex = 0;
+  });
+  document.querySelectorAll('.sentence-exercise').forEach(el=>el.classList.remove('correct','wrong'));
+  document.querySelectorAll('.feedback').forEach(el=>{ el.className='feedback'; el.innerHTML=''; });
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('heroSection').style.display = 'block';
+  currentSection = 0; updateProgress();
+  initBuildSentence(); initErrorSentence(); initMatchPicture(); initQAQuestion(); initNegSentence(); initGapSentence();
+  window.scrollTo({top:0, behavior: RM ? 'auto' : 'smooth'});
+}
+</script>
+</body>
+</html>
